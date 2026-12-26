@@ -15,26 +15,25 @@ Work in a private folder that holds:
 
 - `profile.yaml`: your facts and targets. Copy [examples/profile.example.yaml](examples/profile.example.yaml), or ask Claude to create it with you.
 - your resume, base cover letter and, if you have one, `facts.md`.
-- an Excel tracker that Claude can read. Discovery checks its rows for duplicate roles.
+- your tracker workbook.
 
-To create a tracker, use Node.js 24 or newer and run:
+### Create the tracker
+
+Job discovery and logging need the tracker: it is how roles you already saved are skipped. With Node.js 24 or newer, run this in that folder:
 
 ```bash
-git clone https://github.com/JawadulHadi/huntpilot.git
-cd huntpilot
-npm ci
-npm run tracker
+npx huntpilot tracker --out .
 ```
 
-Move `out/JobTracker.xlsx` to your private folder or a location accessible to your spreadsheet connector. It contains an Excel table named `Applications`, an `ID` key column and a fictional sample row; delete the sample row after testing. In `profile.yaml`, set the path to the workbook's actual location as seen by Claude or the connector, and set the table name:
+It writes `JobTracker.xlsx`, with a table named `Applications`, an `ID` key column and a sample row you can delete. Then point `profile.yaml` at the workbook, using the path as Claude or your spreadsheet connector sees it:
 
 ```yaml
 tracker:
-  path: /path/to/your/JobTracker.xlsx
+  path: ./JobTracker.xlsx
   table: Applications
 ```
 
-Make sure Claude can list the table's rows before trying discovery. If the tracker cannot be found, the tracker rules require it to stop.
+If you already keep a tracker, set `path` and `table` to yours. It needs an `ID` column and the same columns as the generated one. Make sure Claude can list its rows before you try discovery; if the tracker can't be found, Claude stops.
 
 ## Try it
 
@@ -51,7 +50,7 @@ Make sure Claude can list the table's rows before trying discovery. If the track
 | `job-discovery` | Finds and scores fresh roles |
 | `referral-first` | Finds a warm route in and drafts the ask |
 
-Job discovery needs web search and access to read the tracker. Updating it needs a tool that can edit spreadsheets; if Claude can read the tracker but cannot edit it, Claude gives you the row to paste.
+Job discovery needs web search and access to read the tracker. Updating it needs a tool that can edit spreadsheets; if Claude can read the tracker but not edit it, Claude gives you the row to paste.
 
 See [PRIVACY.md](PRIVACY.md) for what happens to your data.
 

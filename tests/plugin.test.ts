@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { pluginFiles, referProfile } from "../src/plugin.js";
 
@@ -11,6 +11,20 @@ describe("plugin", () => {
 
   it("leaves no template tokens behind", () => {
     for (const body of Object.values(files)) expect(body).not.toMatch(/\{\{/);
+  });
+
+  it("gives every skill the tracker rules", () => {
+    for (const [path, body] of Object.entries(files)) {
+      if (path.endsWith("SKILL.md")) expect(body, path).toContain("TRACKER RULES");
+    }
+  });
+
+  it("has no stale skill files", () => {
+    const committed = readdirSync("plugin/skills", { recursive: true, withFileTypes: true })
+      .filter((e) => e.isFile())
+      .map((e) => `${e.parentPath}/${e.name}`.replace(/\\/g, "/"));
+    const generated = Object.keys(files).filter((p) => p.startsWith("plugin/skills/"));
+    expect(committed.sort()).toEqual(generated.sort());
   });
 
   it("matches the committed files (run `npm run plugin` after editing templates)", () => {

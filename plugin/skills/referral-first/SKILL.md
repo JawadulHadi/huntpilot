@@ -10,6 +10,15 @@ description: For a role worth pursuing, find a warm route in (open-source mainta
 3. "Knowledge files" means the user's resume, cover letter, certifications and `facts.md` in the working folder.
 4. Draft only. Never send messages or submit applications, never overwrite the user's files, never invent facts, and ask before writing to the tracker or saving a file.
 
+TRACKER RULES
+- The tracker is the Excel file `profile.tracker.path`, table "`profile.tracker.table`", key column "ID".
+- Before adding a row, list rows and check Company + Role so you never log a duplicate.
+- New IDs are JS-0001, JS-0002, and so on: read the highest ID and add 1.
+- Dates are text in YYYY-MM-DD.
+- To update a row, use the key column ID. Change only the columns the user asked for, plus Last Update.
+- Never create a new table. If the tracker can't be found, say so and stop.
+- If more than one tracker or row could be the target, ask which one before reading or changing it.
+
 # Referral First
 
 ## Steps
