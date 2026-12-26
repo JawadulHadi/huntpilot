@@ -15,6 +15,26 @@ Work in a private folder that holds:
 
 - `profile.yaml`: your facts and targets. Copy [examples/profile.example.yaml](examples/profile.example.yaml), or ask Claude to create it with you.
 - your resume, base cover letter and, if you have one, `facts.md`.
+- an Excel tracker that Claude can read. Discovery checks its rows for duplicate roles.
+
+To create a tracker, use Node.js 24 or newer and run:
+
+```bash
+git clone https://github.com/JawadulHadi/huntpilot.git
+cd huntpilot
+npm ci
+npm run tracker
+```
+
+Move `out/JobTracker.xlsx` to your private folder or a location accessible to your spreadsheet connector. It contains an Excel table named `Applications`, an `ID` key column and a fictional sample row; delete the sample row after testing. In `profile.yaml`, set the path to the workbook's actual location as seen by Claude or the connector, and set the table name:
+
+```yaml
+tracker:
+  path: /path/to/your/JobTracker.xlsx
+  table: Applications
+```
+
+Make sure Claude can list the table's rows before trying discovery. If the tracker cannot be found, the tracker rules require it to stop.
 
 ## Try it
 
@@ -31,7 +51,7 @@ Work in a private folder that holds:
 | `job-discovery` | Finds and scores fresh roles |
 | `referral-first` | Finds a warm route in and drafts the ask |
 
-Job discovery needs web search. Updating an Excel tracker needs a tool that can edit spreadsheets; without one, Claude gives you the row to paste.
+Job discovery needs web search and access to read the tracker. Updating it needs a tool that can edit spreadsheets; if Claude can read the tracker but cannot edit it, Claude gives you the row to paste.
 
 See [PRIVACY.md](PRIVACY.md) for what happens to your data.
 
