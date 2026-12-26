@@ -12,7 +12,8 @@
     "evals",
     "docs",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "!dist/plugin.js"
   ],
   "bin": {
     "huntpilot": "dist/cli.js"
@@ -29,7 +30,8 @@
     "tracker": "npm run -s cli -- tracker",
     "evals": "npm run -s cli -- evals",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "plugin": "npm run -s build && node dist/plugin.js"
   },
   "dependencies": {
     "exceljs": "4.4.0",

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a Claude plugin in `plugin/`, generated from the agent templates with `npm run plugin`.
+
 ## 0.2.2 (2026-11-03)
 
 - Added `evals/` to the published package `files` allowlist so `huntpilot evals` works from the installed package.
