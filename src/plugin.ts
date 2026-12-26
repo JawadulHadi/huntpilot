@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -29,11 +29,20 @@ function skill(name: string, description: string, body: string): string {
   return `---\nname: ${name}\ndescription: ${description}\n---\n\n${PREAMBLE}\n${referProfile(body).trim()}\n`;
 }
 
+/** The tracker rules from the core instructions, for skills that can be selected without them. */
+function trackerRules(instructions: string): string {
+  const rules = /^TRACKER RULES\n(?:- .+\n)+/m.exec(instructions)?.[0];
+  if (!rules) throw new Error("instructions.md needs a TRACKER RULES list");
+  return `${rules}- If more than one tracker or row could be the target, ask which one before reading or changing it.\n`;
+}
+
 /** Every generated plugin file, keyed by its path from the repository root. */
 export function pluginFiles(root: string): Record<string, string> {
   const agent = join(root, "templates", "agent");
   const { version } = JSON.parse(read(join(root, "package.json"))) as { version: string };
   const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
+  const instructions = read(join(agent, "instructions.md"));
+  const tracker = trackerRules(instructions);
 
   const files: Record<string, string> = {
     ".claude-plugin/marketplace.json": json({
@@ -58,7 +67,7 @@ export function pluginFiles(root: string): Record<string, string> {
     "plugin/skills/job-search/SKILL.md": skill(
       "job-search",
       CORE_DESCRIPTION,
-      `# HuntPilot\n\n${read(join(agent, "instructions.md"))}`,
+      `# HuntPilot\n\n${instructions}`,
     ),
   };
 
@@ -66,14 +75,17 @@ export function pluginFiles(root: string): Record<string, string> {
     const match = /^---\nname: (.+)\ndescription: (.+)\n---\n([\s\S]*)$/.exec(read(join(agent, "skills", file)));
     if (!match) throw new Error(`${file} needs name and description front matter`);
     const [, name, description, body] = match;
-    files[`plugin/skills/${name}/SKILL.md`] = skill(name, description, body);
+    files[`plugin/skills/${name}/SKILL.md`] = skill(name, description, `${tracker}\n${body.trim()}`);
   }
   return files;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-  for (const [path, body] of Object.entries(pluginFiles(root))) {
+  const files = pluginFiles(root);
+  // Everything under plugin/skills is generated, so clear it to drop renamed or removed skills.
+  rmSync(join(root, "plugin", "skills"), { recursive: true, force: true });
+  for (const [path, body] of Object.entries(files)) {
     mkdirSync(dirname(join(root, path)), { recursive: true });
     writeFileSync(join(root, path), body);
     console.log(`wrote ${path}`);
