@@ -13,6 +13,19 @@ describe("plugin", () => {
     for (const body of Object.values(files)) expect(body).not.toMatch(/\{\{/);
   });
 
+  it("generates the expected files", () => {
+    expect(Object.keys(files).sort()).toEqual([
+      ".claude-plugin/marketplace.json",
+      "plugin/.claude-plugin/plugin.json",
+      "plugin/LICENSE",
+      "plugin/examples/profile.example.yaml",
+      "plugin/skills/job-application-workflow/SKILL.md",
+      "plugin/skills/job-discovery/SKILL.md",
+      "plugin/skills/job-search/SKILL.md",
+      "plugin/skills/referral-first/SKILL.md",
+    ]);
+  });
+
   it("gives every skill the tracker rules", () => {
     for (const [path, body] of Object.entries(files)) {
       if (path.endsWith("SKILL.md")) expect(body, path).toContain("TRACKER RULES");

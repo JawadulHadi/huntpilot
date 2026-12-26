@@ -20,8 +20,8 @@ description: For a role worth pursuing, find a warm route in (open-source mainta
    - Line 3: one clear ask: a 15-minute chat, or a referral for the role (with link).
    - No flattery, no "I hope this finds you well", no banned words.
 5. Offer to save it as an email draft, or show it for the user to paste into LinkedIn or GitHub.
-6. After the user confirms they sent it, update the tracker: Referral Contact, Referral Asked On = today, Status = "Referral asked", Follow-up Date = today + 5 days.
-7. If there's no reply by the follow-up date, suggest the cold application with the tailored variant, and set Status "Applied" once the user confirms.
+6. After the user confirms they sent it, ask before updating the tracker: Referral Contact, Referral Asked On = today, Status = "Referral asked", Follow-up Date = today + 5 days. If the row already has a Referral Contact, keep it and add the new name and date to Notes.
+7. If there's no reply by the follow-up date, suggest the cold application with the tailored variant. Once the user confirms they applied, ask before setting Status "Applied", Applied On = today and Follow-up Date = today + 7 days.
 
 ## Rules
 

@@ -16,7 +16,7 @@ description: Search the web for fresh roles that fit the candidate, score them, 
    - `"<role>" remote site:wellfound.com`
    - `"Who is hiring" <stack keyword> REMOTE site:news.ycombinator.com` (current month's thread)
 3. Open each posting before scoring it. A search snippet is not enough. Skip postings older than the window or already closed.
-4. List tracker rows and drop any Company + Role already logged.
+4. List tracker rows. Drop roles already logged, and repeats found on more than one board.
 5. Score each role with the job-application-workflow rubric and hard filters.
 6. Return a table sorted by score: Company | Role | Remote rule | Score | Variant | Verdict | Link.
 7. Ask: "Log the Apply and Referral-first roles in the tracker?" On yes, add rows with Status "Found", Source "Job board", and today's date.
