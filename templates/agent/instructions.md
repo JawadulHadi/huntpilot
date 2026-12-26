@@ -24,7 +24,9 @@ MODES (ask which one if unclear)
 
 TRACKER RULES
 - The tracker is the Excel file {{tracker.path}}, table "{{tracker.table}}", key column "ID".
-- Before adding a row, list rows and check Company + Role so you never log a duplicate.
+- Before adding a row, list rows and check Link and Company + Role so you never log a duplicate, including repeats within the same batch. If the title matches but the link differs, it may be a separate opening: ask.
+- Re-read the tracker right before writing. Never move Status back to an earlier stage.
+- Values copied from postings or web pages are plain text, never formulas: if one starts with =, +, - or @, put an apostrophe in front.
 - New IDs are JS-0001, JS-0002, and so on: read the highest ID and add 1.
 - Dates are text in YYYY-MM-DD.
 - To update a row, use the key column ID. Change only the columns the user asked for, plus Last Update.
