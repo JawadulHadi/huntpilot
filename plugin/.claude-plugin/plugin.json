@@ -1,0 +1,14 @@
+{
+  "name": "huntpilot",
+  "version": "0.2.2",
+  "description": "Referral-first job search copilot: finds roles, scores fit, tailors resumes, drafts referral asks and tracks applications. Drafts only, never sends.",
+  "author": {
+    "name": "Jawad Ul Hadi",
+    "url": "https://github.com/JawadulHadi"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/JawadulHadi/huntpilot",
+  "documentationUrl": "https://github.com/JawadulHadi/huntpilot/blob/main/plugin/README.md",
+  "supportUrl": "https://github.com/JawadulHadi/huntpilot/issues",
+  "privacyPolicyUrl": "https://github.com/JawadulHadi/huntpilot/blob/main/plugin/PRIVACY.md"
+}

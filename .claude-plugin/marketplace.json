@@ -1,0 +1,15 @@
+{
+  "name": "huntpilot",
+  "description": "Referral-first job search copilot: finds roles, scores fit, tailors resumes, drafts referral asks and tracks applications. Drafts only, never sends.",
+  "owner": {
+    "name": "Jawad Ul Hadi",
+    "url": "https://github.com/JawadulHadi"
+  },
+  "plugins": [
+    {
+      "name": "huntpilot",
+      "source": "./plugin",
+      "description": "Referral-first job search copilot: finds roles, scores fit, tailors resumes, drafts referral asks and tracks applications. Drafts only, never sends."
+    }
+  ]
+}
