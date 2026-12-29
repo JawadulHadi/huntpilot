@@ -1,6 +1,6 @@
 {
   "name": "huntpilot",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Referral-first job search copilot: finds roles, scores fit, tailors resumes, drafts referral asks and tracks applications. Drafts only, never sends.",
   "author": {
     "name": "Jawad Ul Hadi",
