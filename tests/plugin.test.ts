@@ -26,6 +26,13 @@ describe("plugin", () => {
     ]);
   });
 
+  // The plugin directory refuses commands, package managers and variables in a plugin's text.
+  it("keeps commands out of the plugin's text", () => {
+    const texts = Object.entries(files).filter(([path]) => path.endsWith("SKILL.md"));
+    texts.push(["plugin/README.md", readFileSync("plugin/README.md", "utf8")]);
+    for (const [path, body] of texts) expect(body, path).not.toMatch(/\bnp[mx]\b|\$\{|```(bash|sh)/);
+  });
+
   it("gives every skill the tracker rules", () => {
     for (const [path, body] of Object.entries(files)) {
       if (path.endsWith("SKILL.md")) expect(body, path).toContain("TRACKER RULES");

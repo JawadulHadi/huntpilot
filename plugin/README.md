@@ -2,13 +2,6 @@
 
 A referral-first job search copilot for Claude. It finds roles, scores your fit, tailors your resume, drafts referral asks and cover letters, prepares you for interviews and keeps your application tracker. It drafts everything and sends nothing.
 
-## Install
-
-```bash
-claude plugin marketplace add JawadulHadi/huntpilot
-claude plugin install huntpilot@huntpilot
-```
-
 ## Set up
 
 Work in a private folder that holds:
@@ -19,13 +12,7 @@ Work in a private folder that holds:
 
 ### Create the tracker
 
-Job discovery and logging need the tracker: it is how roles you already saved are skipped. With Node.js 24 or newer, run this in that folder:
-
-```bash
-npx huntpilot tracker --out .
-```
-
-It writes `JobTracker.xlsx`, with a table named `Applications`, an `ID` key column and a sample row you can delete. Then point `profile.yaml` at the workbook, using the path as Claude or your spreadsheet connector sees it:
+Job discovery and logging need the tracker: it is how roles you already saved are skipped. The HuntPilot command line tool can create it; see [the project guide](https://github.com/JawadulHadi/huntpilot#quick-start). It writes `JobTracker.xlsx`, with a table named `Applications`, an `ID` key column and a sample row you can delete. Then point `profile.yaml` at the workbook, using the path as Claude or your spreadsheet connector sees it:
 
 ```yaml
 tracker:
@@ -52,6 +39,12 @@ If you already keep a tracker, set `path` and `table` to yours. It needs an `ID`
 
 Job discovery needs web search and access to read the tracker. Updating it needs a tool that can edit spreadsheets; if Claude can read the tracker but not edit it, Claude gives you the row to paste.
 
-See [PRIVACY.md](PRIVACY.md) for what happens to your data.
+## Data that leaves your machine
 
-The files under `skills/` are generated from `templates/agent/`. Edit the templates, then run `npm run plugin`.
+The plugin has no server of its own. While you use it:
+
+- Claude processes your profile, documents and tracker under your agreement with Anthropic.
+- Web searches and page visits send search terms, such as role names, technologies and company names, to search and site providers.
+- Email or spreadsheet connectors that you turn on receive what you approve.
+
+See [PRIVACY.md](PRIVACY.md) for details.
