@@ -56,6 +56,7 @@ export function pluginFiles(root: string): Record<string, string> {
     }),
     "plugin/.claude-plugin/plugin.json": json({
       name: "huntpilot",
+      displayName: "HuntPilot",
       version,
       description: DESCRIPTION,
       author: AUTHOR,

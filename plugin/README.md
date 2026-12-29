@@ -52,6 +52,14 @@ If you already keep a tracker, set `path` and `table` to yours. It needs an `ID`
 
 Job discovery needs web search and access to read the tracker. Updating it needs a tool that can edit spreadsheets; if Claude can read the tracker but not edit it, Claude gives you the row to paste.
 
-See [PRIVACY.md](PRIVACY.md) for what happens to your data.
+## Data that leaves your machine
+
+The plugin has no server of its own. While you use it:
+
+- Claude processes your profile, documents and tracker under your agreement with Anthropic.
+- Web searches and page visits send search terms, such as role names, technologies and company names, to search and site providers.
+- Email or spreadsheet connectors that you turn on receive what you approve.
+
+See [PRIVACY.md](PRIVACY.md) for details.
 
 The files under `skills/` are generated from `templates/agent/`. Edit the templates, then run `npm run plugin`.
