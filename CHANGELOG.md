@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-29)
 
 - Added a Claude plugin in `plugin/`, generated from the agent templates with `npm run plugin`.
+- Tracker rules: values copied from postings are written as plain text, duplicate checks include the link, and status never moves backwards.
+- Referral steps ask before updating the tracker, record `Applied On`, and keep earlier asks.
+- Added dependency overrides for the development install.
 
 ## 0.2.2 (2026-11-03)
 
